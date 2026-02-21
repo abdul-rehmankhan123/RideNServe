@@ -1,0 +1,27 @@
+{
+  "driverName": "Ali Driver",
+  "rating": 4.6,
+  "earningsToday": 2500,
+  "rideRequests": [
+    {
+      "pickup": "Main Road",
+      "drop": "City Mall",
+      "fare": 450
+    },
+    {
+      "pickup": "Airport",
+      "drop": "School",
+      "fare": 600
+    },
+     {
+      "pickup": "New multan",
+      "drop": "University",
+      "fare": 400
+    },
+     {
+      "pickup": "Cant",
+      "drop": "Khanewal Road",
+      "fare": 900
+    }
+  ]
+}

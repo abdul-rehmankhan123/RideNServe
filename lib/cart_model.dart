@@ -1,0 +1,9 @@
+class CartItem {
+  final String name;
+  final int price;
+  final String image;
+
+  CartItem({required this.name, required this.price, required this.image});
+}
+
+List<CartItem> cartItems = [];

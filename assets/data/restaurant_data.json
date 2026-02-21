@@ -1,0 +1,19 @@
+{
+  "restaurantName": "Food Palace",
+  "rating": 4.4,
+  "earningsToday": 5200,
+  "orders": [
+    {
+      "customer": "Ahmed",
+      "items": "Burger Combo",
+      "price": 850,
+      "status": "Pending"
+    },
+    {
+      "customer": "Sara",
+      "items": "Pizza Large",
+      "price": 1200,
+      "status": "Preparing"
+    }
+  ]
+}
