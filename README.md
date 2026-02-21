@@ -1,16 +1,30 @@
-# flutter_application_1
+# RideNServe
 
-A new Flutter project.
+**RideNServe** is an innovative platform inspired by **Indrive**, combining ride-hailing and restaurant delivery services in one app. Users can book rides and restaurants can manage deliveries efficiently through the same platform.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Ride Booking:**  
+  Book rides easily with direct negotiation and transparent pricing.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- **Restaurant Delivery:**  
+  Restaurants can receive orders directly and deliver efficiently to customers.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Flexible Payment Options:**  
+  Supports cash and digital wallets for easy payments.
+
+- **User-Friendly Interface:**  
+  Simple and intuitive design for smooth booking and delivery experience.
+
+- **Live Tracking:**  
+  Track rides and deliveries in real-time for full transparency.
+
+---
+
+## Installation
+
+1. Clone the repository:  
+   ```bash
+   git clone https://github.com/abdul-rehmankhan123/RideNServe.git
