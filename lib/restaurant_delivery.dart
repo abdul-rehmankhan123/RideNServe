@@ -9,8 +9,8 @@ class RestaurantDeliveryPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FC),
       appBar: AppBar(
-        title: Center(
-          child: const Text(
+        title: const Center(
+          child: Text(
             "Restaurant Delivery",
             style: TextStyle(color: Colors.blueAccent),
           ),
@@ -123,102 +123,117 @@ class RestaurantDeliveryPage extends StatelessWidget {
             ),
           ],
         ),
-        child: Row(
+        child: Column(
           children: [
-            // Restaurant Image
-            Container(
-              width: 85,
-              height: 85,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: Image.asset(imagePath, fit: BoxFit.cover),
-              ),
-            ),
-
-            const SizedBox(width: 12),
-
-            // Info Section
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          name,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
-                      ),
-                      const Icon(Icons.star, color: Colors.orange, size: 18),
-                      const SizedBox(width: 4),
-                      const Text("4.8"),
-                    ],
-                  ),
-
-                  const SizedBox(height: 4),
-
-                  Text(
-                    location,
-                    style: const TextStyle(fontSize: 12, color: Colors.grey),
-                  ),
-
-                  const SizedBox(height: 6),
-
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.location_on,
-                        size: 16,
-                        color: Colors.blue,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(distance),
-
-                      const SizedBox(width: 10),
-
-                      const Icon(
-                        Icons.attach_money,
-                        size: 16,
-                        color: Colors.green,
-                      ),
-                      const SizedBox(width: 2),
-                      Text(price),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(width: 8),
-
-            // View Menu Button
-            SizedBox(
-              height: 38,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+            Row(
+              children: [
+                // Restaurant Image
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: Image.asset(
+                    imagePath,
+                    width: 85,
+                    height: 85,
+                    fit: BoxFit.cover,
                   ),
                 ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => RestaurantMenuPage(restaurantName: name),
+
+                const SizedBox(width: 12),
+
+                // Info Section
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              name,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const Icon(
+                            Icons.star,
+                            color: Colors.orange,
+                            size: 18,
+                          ),
+                          const SizedBox(width: 4),
+                          const Text("4.8"),
+                        ],
+                      ),
+
+                      const SizedBox(height: 4),
+
+                      Text(
+                        location,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+
+                      const SizedBox(height: 6),
+
+                      Row(
+                        children: [
+                          const Icon(
+                            Icons.location_on,
+                            size: 16,
+                            color: Colors.blue,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(distance),
+
+                          const SizedBox(width: 10),
+
+                          const Icon(
+                            Icons.attach_money,
+                            size: 16,
+                            color: Colors.green,
+                          ),
+                          const SizedBox(width: 2),
+                          Text(price),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            const SizedBox(height: 10),
+
+            // View Menu Button (moved below to prevent overflow)
+            Align(
+              alignment: Alignment.centerRight,
+              child: SizedBox(
+                height: 36,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                  );
-                },
-                child: const Text(
-                  "View Menu",
-                  style: TextStyle(color: Colors.white),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            RestaurantMenuPage(restaurantName: name),
+                      ),
+                    );
+                  },
+                  child: const Text(
+                    "View Menu",
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
               ),
             ),

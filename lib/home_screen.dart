@@ -82,86 +82,88 @@ class HomeBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Column(
-        children: [
-          // BOOK A RIDE CARD
-          InkWell(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => RidePage()),
-              );
-            },
-            child: _serviceCard(
-              title: "Book a Ride",
-              subtitle: "Negotiate your fare",
-              image: "assets/logo4.png",
-              bgColor: const Color(0xFFFFE7C4),
-              textColor: Colors.orange,
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            // BOOK A RIDE CARD
+            InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => RidePage()),
+                );
+              },
+              child: _serviceCard(
+                title: "Book a Ride",
+                subtitle: "Negotiate your fare",
+                image: "assets/logo4.png",
+                bgColor: const Color(0xFFFFE7C4),
+                textColor: Colors.orange,
+              ),
             ),
-          ),
 
-          const SizedBox(height: 14),
+            const SizedBox(height: 14),
 
-          // RESTAURANT DELIVERY CARD
-          InkWell(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => RestaurantDeliveryPage()),
-              );
-            },
-            child: _serviceCard(
-              title: "Restaurant Delivery",
-              subtitle: "Deliver food with drivers",
-              image: "assets/logo3.png",
-              bgColor: const Color(0xFFD6ECFF),
-              textColor: Colors.blue,
+            // RESTAURANT DELIVERY CARD
+            InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => RestaurantDeliveryPage()),
+                );
+              },
+              child: _serviceCard(
+                title: "Restaurant Delivery",
+                subtitle: "Deliver food with drivers",
+                image: "assets/logo3.png",
+                bgColor: const Color(0xFFD6ECFF),
+                textColor: Colors.blue,
+              ),
             ),
-          ),
 
-          const SizedBox(height: 20),
+            const SizedBox(height: 20),
 
-          // LOCATION BOX
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              boxShadow: [
-                BoxShadow(color: Colors.grey.shade200, blurRadius: 8),
-              ],
+            // LOCATION BOX
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  BoxShadow(color: Colors.grey.shade200, blurRadius: 8),
+                ],
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: const [
+                      Icon(Icons.location_on, color: Colors.blue),
+                      SizedBox(width: 8),
+                      Text(
+                        "Current Location",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+
+                  const Divider(height: 18),
+
+                  Row(
+                    children: const [
+                      Icon(Icons.timer, color: Colors.orange),
+                      SizedBox(width: 8),
+                      Text("Estimated Time: "),
+                      Text(
+                        "15 mins",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-            child: Column(
-              children: [
-                Row(
-                  children: const [
-                    Icon(Icons.location_on, color: Colors.blue),
-                    SizedBox(width: 8),
-                    Text(
-                      "Current Location",
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-
-                const Divider(height: 18),
-
-                Row(
-                  children: const [
-                    Icon(Icons.timer, color: Colors.orange),
-                    SizedBox(width: 8),
-                    Text("Estimated Time: "),
-                    Text(
-                      "15 mins",
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

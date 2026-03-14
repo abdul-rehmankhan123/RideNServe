@@ -117,9 +117,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                roleCard("User", "assets/logo5.png"),
-                roleCard("Driver", "assets/logo4.png"),
-                roleCard("Restaurant", "assets/logo3.png"),
+                Expanded(child: roleCard("User", "assets/logo5.png")),
+                Expanded(child: roleCard("Driver", "assets/logo4.png")),
+                Expanded(child: roleCard("Restaurant", "assets/logo3.png")),
               ],
             ),
 
